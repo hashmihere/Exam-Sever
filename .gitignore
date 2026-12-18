@@ -1,0 +1,19 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Runtime SQLite WAL database files (auto-created by database/seed_db.py or run.bat)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

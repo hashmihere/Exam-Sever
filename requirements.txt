@@ -1,0 +1,5 @@
+# Minimal Dependencies for Scalable Online-Exam TCP Server & Experiments
+# Core server & client use ONLY Python 3.10+ standard library (socket, threading, selectors, asyncio, sqlite3).
+# Optional/telemetry & plotting utilities:
+psutil>=5.9.0
+Pillow>=10.0.0
