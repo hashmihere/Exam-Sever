@@ -1,0 +1,297 @@
+{
+  "model_1_arrival_and_queue_sizing": {
+    "burst_10s": {
+      "n_students": 2000,
+      "burst_window_sec": 10.0,
+      "lambda_avg_conn_per_sec": 200.0,
+      "lambda_peak_conn_per_sec": 800.0,
+      "mean_rtt_sec": 0.04,
+      "estimated_syn_recv_occupancy_clean": 32.0,
+      "estimated_syn_recv_occupancy_2pct_loss": 80.0,
+      "estimated_accept_queue_during_250ms_stall": 200.4,
+      "recommended_listen_backlog_and_somaxconn": 512
+    },
+    "burst_60s": {
+      "n_students": 2000,
+      "burst_window_sec": 60.0,
+      "lambda_avg_conn_per_sec": 33.33,
+      "lambda_peak_conn_per_sec": 133.33,
+      "mean_rtt_sec": 0.04,
+      "estimated_syn_recv_occupancy_clean": 5.33,
+      "estimated_syn_recv_occupancy_2pct_loss": 13.33,
+      "estimated_accept_queue_during_250ms_stall": 33.4,
+      "recommended_listen_backlog_and_somaxconn": 128
+    }
+  },
+  "model_2_littles_law": {
+    "steady_state": {
+      "lambda_rps": 200.0,
+      "assumed_W_sec": 0.008,
+      "predicted_L_in_system": 1.6
+    },
+    "deadline_spike": {
+      "lambda_rps": 400.0,
+      "assumed_W_sec": 0.085,
+      "predicted_L_in_system": 34.0
+    }
+  },
+  "model_3_server_queueing_capacity": {
+    "mu_per_save_fsync_rps": 220.0,
+    "mu_group_commit_effective_rps": 4500.0,
+    "mm1_per_save_predictions": [
+      {
+        "lambda_rps": 50.0,
+        "rho": 0.227,
+        "predicted_W_ms": 5.882,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 100.0,
+        "rho": 0.455,
+        "predicted_W_ms": 8.333,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 200.0,
+        "rho": 0.909,
+        "predicted_W_ms": 50.0,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 400.0,
+        "rho": 1.818,
+        "predicted_W_ms": "INF",
+        "regime": "UNSTABLE_QUEUE_SATURATED (rho >= 1)"
+      },
+      {
+        "lambda_rps": 800.0,
+        "rho": 3.636,
+        "predicted_W_ms": "INF",
+        "regime": "UNSTABLE_QUEUE_SATURATED (rho >= 1)"
+      },
+      {
+        "lambda_rps": 1500.0,
+        "rho": 6.818,
+        "predicted_W_ms": "INF",
+        "regime": "UNSTABLE_QUEUE_SATURATED (rho >= 1)"
+      }
+    ],
+    "mm1_group_commit_predictions": [
+      {
+        "lambda_rps": 50.0,
+        "rho": 0.0111,
+        "predicted_W_ms": 4.225,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 100.0,
+        "rho": 0.0222,
+        "predicted_W_ms": 4.227,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 200.0,
+        "rho": 0.0444,
+        "predicted_W_ms": 4.233,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 400.0,
+        "rho": 0.0889,
+        "predicted_W_ms": 4.244,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 800.0,
+        "rho": 0.1778,
+        "predicted_W_ms": 4.27,
+        "regime": "STABLE"
+      },
+      {
+        "lambda_rps": 1500.0,
+        "rho": 0.3333,
+        "predicted_W_ms": 4.333,
+        "regime": "STABLE"
+      }
+    ],
+    "where_model_breaks_down": [
+      "1. Batch Service Non-Linearity: Under group commit, effective service rate mu increases with arrival rate lambda because up to 128 writes share one disk fsync, violating M/M/1's load-independent exponential service assumption.",
+      "2. Finite Population (N=2,000 closed loop): Each student waits for an ACK before sending the next request, bounding queue length at <= 2,000 rather than diverging to infinity when rho >= 1.",
+      "3. Non-Poisson Synchronized Spikes: Start-of-exam and deadline arrivals cluster sharply rather than arriving with memoryless exponential inter-arrival times."
+    ]
+  },
+  "model_4_time_wait_and_ephemeral_ports": {
+    "windows_default": {
+      "ephemeral_ports": 16384,
+      "time_wait_sec": 120.0,
+      "max_sustainable_conn_per_sec_single_ip": 136.53,
+      "predicted_tw_sockets_at_200_rps": 24000.0,
+      "exhausts_single_nat_ip_at_200_rps": true
+    },
+    "linux_default": {
+      "ephemeral_ports": 28232,
+      "time_wait_sec": 60.0,
+      "max_sustainable_conn_per_sec_single_ip": 470.53,
+      "predicted_tw_sockets_at_200_rps": 12000.0,
+      "exhausts_single_nat_ip_at_200_rps": false
+    },
+    "persistent_connection_design": {
+      "steady_state_new_conn_per_sec": 0.0,
+      "predicted_steady_state_tw_sockets": 0,
+      "note": "Client closes at end of exam; server holds 0 TIME_WAIT sockets."
+    }
+  },
+  "model_5_syn_loss_setup_delay": {
+    "kernel_syn_retransmit_cumulative_sec": [
+      0.0,
+      1.0,
+      3.0,
+      7.0,
+      15.0,
+      31.0
+    ],
+    "results_by_loss_prob": [
+      {
+        "syn_loss_prob_p": 0.0,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 0.0,
+        "expected_total_setup_ms": 120.0,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 0.0
+      },
+      {
+        "syn_loss_prob_p": 0.001,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 1.0,
+        "expected_total_setup_ms": 121.0,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 0.0
+      },
+      {
+        "syn_loss_prob_p": 0.02,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 20.83,
+        "expected_total_setup_ms": 140.83,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 0.0
+      },
+      {
+        "syn_loss_prob_p": 0.05,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 55.55,
+        "expected_total_setup_ms": 175.55,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 2e-08
+      },
+      {
+        "syn_loss_prob_p": 0.1,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 124.93,
+        "expected_total_setup_ms": 244.93,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 1e-06
+      },
+      {
+        "syn_loss_prob_p": 0.2,
+        "base_rtt_ms": 120.0,
+        "expected_rto_penalty_ms": 327.96,
+        "expected_total_setup_ms": 447.96,
+        "first_syn_drop_setup_ms": 1120.0,
+        "two_syn_drops_setup_ms": 3120.0,
+        "handshake_abort_prob": 6.4e-05
+      }
+    ]
+  },
+  "model_6_dead_peer_detection": {
+    "os_default_keepalive_sec": 7875,
+    "tuned_so_keepalive": {
+      "keepidle_sec": 30,
+      "keepintvl_sec": 10,
+      "keepcnt": 3,
+      "worst_case_detection_sec": 60
+    },
+    "application_heartbeat": {
+      "heartbeat_interval_sec": 15.0,
+      "server_idle_timeout_sec": 45.0,
+      "best_case_detection_sec": 30.0,
+      "worst_case_detection_sec": 45.0,
+      "tolerates_consecutive_lost_heartbeats": 2
+    }
+  },
+  "comparison_with_measured_results": {
+    "e3_littles_law_and_durability": [
+      {
+        "flush_policy": "group_commit",
+        "tcp_nodelay": true,
+        "measured_throughput_rps": 378.51,
+        "measured_mean_W_ms": 840.873,
+        "littles_law_mean_L_in_system": 318.28,
+        "observed_server_peak_inflight": 789.8
+      },
+      {
+        "flush_policy": "group_commit",
+        "tcp_nodelay": true,
+        "measured_throughput_rps": 256.54,
+        "measured_mean_W_ms": 315.674,
+        "littles_law_mean_L_in_system": 80.98,
+        "observed_server_peak_inflight": 203.4
+      },
+      {
+        "flush_policy": "group_commit",
+        "tcp_nodelay": false,
+        "measured_throughput_rps": 268.78,
+        "measured_mean_W_ms": 361.502,
+        "littles_law_mean_L_in_system": 97.16,
+        "observed_server_peak_inflight": 216.8
+      },
+      {
+        "flush_policy": "per_save_full",
+        "tcp_nodelay": true,
+        "measured_throughput_rps": 148.09,
+        "measured_mean_W_ms": 1583.632,
+        "littles_law_mean_L_in_system": 234.52,
+        "observed_server_peak_inflight": 483.0
+      },
+      {
+        "flush_policy": "per_save_full",
+        "tcp_nodelay": false,
+        "measured_throughput_rps": 119.5,
+        "measured_mean_W_ms": 2028.264,
+        "littles_law_mean_L_in_system": 242.39,
+        "observed_server_peak_inflight": 482.8
+      }
+    ],
+    "e4_time_wait_check": [
+      {
+        "mode": "persistent_reuse",
+        "measured_handshakes": 250.0,
+        "measured_time_wait_sockets": 251.0,
+        "predicted_persistent_tw": 0
+      },
+      {
+        "mode": "per_request_client_closes",
+        "measured_handshakes": 3084.6,
+        "measured_time_wait_sockets": 2290.0,
+        "predicted_persistent_tw": 3084.6
+      },
+      {
+        "mode": "per_request_server_closes",
+        "measured_handshakes": 2682.2,
+        "measured_time_wait_sockets": 2083.2,
+        "predicted_persistent_tw": 2682.2
+      }
+    ],
+    "e6_dead_peer_check": {
+      "configured_idle_timeout_sec": 1.5,
+      "measured_eviction_sec": 1.514,
+      "production_idle_timeout_sec": 45.0,
+      "production_heartbeat_interval_sec": 15.0,
+      "os_keepalive_worst_case_sec": 60
+    }
+  }
+}
