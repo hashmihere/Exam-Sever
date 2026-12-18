@@ -1,0 +1,6 @@
+experiment_part,setting,mean_ms,mean_ci95,p95_ms,p95_ci95,fairness_jain
+Nagle_SplitWrite,TCP_NODELAY_ON,0.6162,0.0668,1.2852,0.5516,1.0
+Nagle_SplitWrite,TCP_NODELAY_OFF_Nagle,0.6524,0.1268,1.6312,0.5073,1.0
+SocketBuffer_110KB_Paper,SO_BUF_4KB,403.345,154.8851,724.9094,360.0755,0.8246
+SocketBuffer_110KB_Paper,SO_BUF_32KB,164.0458,38.2355,299.587,65.0547,0.8315
+SocketBuffer_110KB_Paper,SO_BUF_256KB,185.3692,72.8423,427.44,251.6116,0.7696
