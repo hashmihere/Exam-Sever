@@ -1,0 +1,4 @@
+scenario,num_clients,lost_acked_answers,duplicate_anomalies,recovery_mean_ms,recovery_p95_ms,completed_submits
+5pct_client_disconnects,250,0.0,0.0,148.0646,330.9686,250.0
+crash_storm_exp_backoff_jitter,200,0.0,0.0,378.19,604.216,200.0
+crash_storm_no_jitter,200,0.0,0.0,281.372,300.216,200.0

@@ -1,0 +1,4 @@
+mode,num_clients,time_wait_sockets,time_wait_ci95,total_handshakes,mean_lat_ms,p95_lat_ms,initial_conn_fails,throughput_rps
+persistent_reuse,250,251.0,0.0,250.0,123.2602,296.45,0.0,937.254
+per_request_client_closes,250,2290.0,41.7292,3084.6,136.8372,279.823,0.0,278.354
+per_request_server_closes,250,2083.2,412.2439,2682.2,179.5148,388.9192,0.0,301.502

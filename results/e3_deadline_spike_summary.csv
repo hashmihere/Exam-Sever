@@ -1,0 +1,6 @@
+num_clients,flush_policy,tcp_nodelay,submit_mean_ms,submit_mean_ci95,submit_p95_ms,submit_p95_ci95,submit_p99_ms,submit_max_ms,lost_submissions,fairness_jain,avg_commit_batch,throughput_rps
+2000,group_commit,True,48.0038,9.8038,180.857,42.0415,268.8976,295.0226,0.0,0.8015,21.492,378.51
+500,group_commit,True,58.7696,30.1658,245.411,177.6275,314.1768,326.6832,0.0,0.7933,14.942,256.54
+500,group_commit,False,232.949,339.7902,862.9726,1159.0165,904.5268,915.7322,0.0,0.818,18.542,268.776
+500,per_save_full,True,750.8422,189.772,1400.1446,510.622,1602.9916,1612.9766,0.0,0.8212,1.0,148.088
+500,per_save_full,False,1120.2238,469.7912,1941.4902,717.5352,1990.675,2009.0844,0.0,0.7882,1.0,119.504
