@@ -1,0 +1,4 @@
+group,mean_lat_ms,mean_lat_ci95,p95_lat_ms,p95_lat_ci95,intra_group_jains_fairness
+campus_lab (50%),206.7174,140.3191,717.932,740.6106,0.9913
+hostel_broadband (30%),216.2738,137.7605,746.3858,784.2199,0.9935
+mobile_data (20%),242.3694,125.7311,851.6744,914.0301,0.995

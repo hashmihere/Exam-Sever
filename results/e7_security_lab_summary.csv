@@ -1,0 +1,5 @@
+test_case,legit_clients,succeeded_clients,failure_rate_pct,server_rejected_or_evicted,legit_p95_ms
+naive_per_ip_limit_15,300,165.0,45.0,221.8,0.0
+nat_aware_two_tier_limits,300,300.0,0.0,0.0,0.0
+unhardened_long_timeouts,80,40.0,50.0,80.0,158.4698
+hardened_tight_timeouts,80,80.0,0.0,80.0,110.6842

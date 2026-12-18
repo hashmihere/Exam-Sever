@@ -1,0 +1,1349 @@
+{
+  "experiment": "E6_Heterogeneous_Network_Clients",
+  "environment": {
+    "captured_at": "2026-12-17T23:45:13+0500",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "system": "Windows",
+    "release": "10",
+    "python_version": "3.14.6",
+    "sqlite_version": "3.50.4",
+    "cpu_logical_cores": 4,
+    "cpu_physical_cores": 2,
+    "total_ram_gb": 7.64
+  },
+  "emulate_network_profiles": true,
+  "dead_peer_detection_check": {
+    "configured_idle_timeout_sec": 1.5,
+    "measured_eviction_sec": 1.514,
+    "production_idle_timeout_sec": 45.0,
+    "production_heartbeat_interval_sec": 15.0,
+    "os_keepalive_worst_case_sec": 60
+  },
+  "results": {
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "repetitions": 5,
+    "aggregated": {
+      "campus_mean_ms": {
+        "n": 5,
+        "mean": 206.7174,
+        "std": 113.0108,
+        "ci95": 140.3191,
+        "min": 87.87,
+        "max": 388.043
+      },
+      "campus_p95_ms": {
+        "n": 5,
+        "mean": 717.932,
+        "std": 596.4759,
+        "ci95": 740.6106,
+        "min": 187.975,
+        "max": 1656.155
+      },
+      "hostel_mean_ms": {
+        "n": 5,
+        "mean": 216.2738,
+        "std": 110.9501,
+        "ci95": 137.7605,
+        "min": 96.919,
+        "max": 389.893
+      },
+      "hostel_p95_ms": {
+        "n": 5,
+        "mean": 746.3858,
+        "std": 631.5981,
+        "ci95": 784.2199,
+        "min": 186.077,
+        "max": 1744.125
+      },
+      "mobile_mean_ms": {
+        "n": 5,
+        "mean": 242.3694,
+        "std": 101.2618,
+        "ci95": 125.7311,
+        "min": 133.317,
+        "max": 398.381
+      },
+      "mobile_p95_ms": {
+        "n": 5,
+        "mean": 851.6744,
+        "std": 736.1452,
+        "ci95": 914.0301,
+        "min": 250.844,
+        "max": 2067.482
+      },
+      "campus_fairness": {
+        "n": 5,
+        "mean": 0.9913,
+        "std": 0.0059,
+        "ci95": 0.0073,
+        "min": 0.9816,
+        "max": 0.9971
+      },
+      "hostel_fairness": {
+        "n": 5,
+        "mean": 0.9935,
+        "std": 0.0041,
+        "ci95": 0.0051,
+        "min": 0.9864,
+        "max": 0.9965
+      },
+      "mobile_fairness": {
+        "n": 5,
+        "mean": 0.995,
+        "std": 0.0016,
+        "ci95": 0.002,
+        "min": 0.9937,
+        "max": 0.9977
+      },
+      "global_goodput_fairness": {
+        "n": 5,
+        "mean": 0.9999,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.9999,
+        "max": 0.9999
+      },
+      "lost_acked_answers": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "raw_runs": [
+      {
+        "config": {
+          "host": "127.0.0.1",
+          "port": 63529,
+          "num_clients": 300,
+          "student_id_offset": 1,
+          "seed": 101,
+          "arrival_window_sec": 0.6,
+          "num_saves_per_client": 2,
+          "save_interval_sec": 0.15,
+          "num_heartbeats_per_save": 1,
+          "submit_window_sec": 0.5,
+          "download_paper": true,
+          "do_submit": true,
+          "persistent_connections": true,
+          "tcp_nodelay": true,
+          "so_rcvbuf": 0,
+          "connect_timeout_sec": 6.0,
+          "request_timeout_sec": 15.0,
+          "max_retries": 5,
+          "use_loopback_nat_aliases": true,
+          "emulate_network_profiles": true,
+          "disconnect_prob_override": -1.0,
+          "duplicate_retry_prob": 0.02,
+          "num_slowloris_clients": 0,
+          "slowloris_byte_delay_sec": 2.5,
+          "slow_reader_delay_sec": 0.0
+        },
+        "duration_sec": 4.604,
+        "num_clients": 300,
+        "logins_succeeded": 300,
+        "submits_succeeded": 300,
+        "failed_clients_after_retries": 0,
+        "failure_rate_pct": 0.0,
+        "initial_connect_failures": 0,
+        "total_requests_completed": 2138,
+        "throughput_rps": 464.39,
+        "connect_setup_ms": {
+          "count": 325,
+          "mean_ms": 273.636,
+          "p50_ms": 289.756,
+          "p95_ms": 684.658,
+          "p99_ms": 752.69,
+          "max_ms": 783.728
+        },
+        "overall_latency_ms": {
+          "count": 2138,
+          "mean_ms": 151.637,
+          "p50_ms": 117.943,
+          "p95_ms": 320.132,
+          "p99_ms": 598.525,
+          "max_ms": 704.621
+        },
+        "latency_by_type_ms": {
+          "LOGIN": {
+            "count": 300,
+            "mean_ms": 285.877,
+            "p50_ms": 260.566,
+            "p95_ms": 634.261,
+            "p99_ms": 701.64,
+            "max_ms": 704.621
+          },
+          "GET_PAPER": {
+            "count": 300,
+            "mean_ms": 221.72,
+            "p50_ms": 216.501,
+            "p95_ms": 385.84,
+            "p99_ms": 507.695,
+            "max_ms": 569.546
+          },
+          "HEARTBEAT": {
+            "count": 600,
+            "mean_ms": 127.099,
+            "p50_ms": 115.978,
+            "p95_ms": 254.998,
+            "p99_ms": 530.691,
+            "max_ms": 563.612
+          },
+          "SAVE": {
+            "count": 613,
+            "mean_ms": 111.208,
+            "p50_ms": 98.827,
+            "p95_ms": 226.371,
+            "p99_ms": 278.358,
+            "max_ms": 354.342
+          },
+          "RESUME": {
+            "count": 25,
+            "mean_ms": 77.678,
+            "p50_ms": 82.382,
+            "p95_ms": 104.925,
+            "p99_ms": 107.551,
+            "max_ms": 107.875
+          },
+          "SUBMIT": {
+            "count": 300,
+            "mean_ms": 85.161,
+            "p50_ms": 77.743,
+            "p95_ms": 149.514,
+            "p99_ms": 180.507,
+            "max_ms": 193.263
+          }
+        },
+        "latency_by_group_ms": {
+          "campus_lab": {
+            "count": 1057,
+            "mean_ms": 144.02,
+            "p50_ms": 117.0,
+            "p95_ms": 280.306,
+            "p99_ms": 587.365,
+            "max_ms": 701.928
+          },
+          "hostel_broadband": {
+            "count": 644,
+            "mean_ms": 147.818,
+            "p50_ms": 114.355,
+            "p95_ms": 283.731,
+            "p99_ms": 634.742,
+            "max_ms": 704.621
+          },
+          "mobile_data": {
+            "count": 437,
+            "mean_ms": 175.688,
+            "p50_ms": 129.85,
+            "p95_ms": 342.53,
+            "p99_ms": 599.067,
+            "max_ms": 678.011
+          }
+        },
+        "reconnect_count": 25,
+        "reconnect_time_ms": {
+          "count": 25,
+          "mean_ms": 219.793,
+          "p50_ms": 264.132,
+          "p95_ms": 295.278,
+          "p99_ms": 307.096,
+          "max_ms": 310.73
+        },
+        "lost_acked_answers": 0,
+        "duplicate_anomalies": 0,
+        "timer_anomalies": 0,
+        "jains_fairness_response_rate": 0.9634,
+        "jains_fairness_goodput": 0.9999,
+        "jains_fairness_by_comparable_group": {
+          "campus_lab": 0.9816,
+          "hostel_broadband": 0.9864,
+          "mobile_data": 0.9947
+        },
+        "errors_by_code": {},
+        "os_tcp_states_mid_run": {
+          "ESTABLISHED": 338,
+          "LISTEN": 1
+        },
+        "os_tcp_states_end_run": {
+          "TIME_WAIT": 325,
+          "LISTEN": 1
+        },
+        "slowloris_summary": {},
+        "server_telemetry": {
+          "timestamp": 1797533120.251,
+          "server_model": "V3_asyncio",
+          "uptime_sec": 5.56,
+          "total_accepts": 326,
+          "active_connections": 1,
+          "peak_connections": 300,
+          "rejected_connections": 0,
+          "rejected_requests": 0,
+          "timeout_disconnects": 0,
+          "protocol_errors": 0,
+          "inflight_requests": 1,
+          "peak_inflight_requests": 83,
+          "total_requests": 2138,
+          "throughput_rps": 384.26,
+          "bytes_received": 178978,
+          "bytes_sent": 4761955,
+          "group_commit_batches": 130,
+          "group_commit_avg_batch": 9.52,
+          "request_counts": {
+            "LOGIN": 300,
+            "GET_PAPER": 300,
+            "HEARTBEAT": 600,
+            "SAVE": 613,
+            "RESUME": 25,
+            "SUBMIT": 300
+          },
+          "error_counts": {},
+          "latency_ms": {
+            "LOGIN": {
+              "count": 300,
+              "mean_ms": 39.849,
+              "p50_ms": 33.156,
+              "p95_ms": 68.453,
+              "p99_ms": 84.262,
+              "max_ms": 84.411
+            },
+            "GET_PAPER": {
+              "count": 300,
+              "mean_ms": 19.467,
+              "p50_ms": 10.768,
+              "p95_ms": 62.39,
+              "p99_ms": 71.886,
+              "max_ms": 80.897
+            },
+            "HEARTBEAT": {
+              "count": 600,
+              "mean_ms": 0.315,
+              "p50_ms": 0.223,
+              "p95_ms": 0.593,
+              "p99_ms": 1.259,
+              "max_ms": 19.458
+            },
+            "SAVE": {
+              "count": 613,
+              "mean_ms": 32.613,
+              "p50_ms": 29.642,
+              "p95_ms": 68.626,
+              "p99_ms": 79.803,
+              "max_ms": 115.885
+            },
+            "RESUME": {
+              "count": 25,
+              "mean_ms": 28.387,
+              "p50_ms": 21.931,
+              "p95_ms": 67.523,
+              "p99_ms": 68.916,
+              "max_ms": 68.944
+            },
+            "SUBMIT": {
+              "count": 300,
+              "mean_ms": 57.255,
+              "p50_ms": 50.624,
+              "p95_ms": 112.265,
+              "p99_ms": 122.416,
+              "max_ms": 137.459
+            }
+          },
+          "process_resources": {
+            "cpu_percent": 43.0,
+            "rss_mb": 36.4,
+            "num_threads": 13,
+            "open_handles_or_fds": 181
+          }
+        },
+        "seed": 101
+      },
+      {
+        "config": {
+          "host": "127.0.0.1",
+          "port": 63866,
+          "num_clients": 300,
+          "student_id_offset": 1,
+          "seed": 202,
+          "arrival_window_sec": 0.6,
+          "num_saves_per_client": 2,
+          "save_interval_sec": 0.15,
+          "num_heartbeats_per_save": 1,
+          "submit_window_sec": 0.5,
+          "download_paper": true,
+          "do_submit": true,
+          "persistent_connections": true,
+          "tcp_nodelay": true,
+          "so_rcvbuf": 0,
+          "connect_timeout_sec": 6.0,
+          "request_timeout_sec": 15.0,
+          "max_retries": 5,
+          "use_loopback_nat_aliases": true,
+          "emulate_network_profiles": true,
+          "disconnect_prob_override": -1.0,
+          "duplicate_retry_prob": 0.02,
+          "num_slowloris_clients": 0,
+          "slowloris_byte_delay_sec": 2.5,
+          "slow_reader_delay_sec": 0.0
+        },
+        "duration_sec": 5.478,
+        "num_clients": 300,
+        "logins_succeeded": 300,
+        "submits_succeeded": 300,
+        "failed_clients_after_retries": 0,
+        "failure_rate_pct": 0.0,
+        "initial_connect_failures": 0,
+        "total_requests_completed": 2143,
+        "throughput_rps": 391.18,
+        "connect_setup_ms": {
+          "count": 331,
+          "mean_ms": 374.212,
+          "p50_ms": 354.517,
+          "p95_ms": 579.743,
+          "p99_ms": 632.483,
+          "max_ms": 1892.008
+        },
+        "overall_latency_ms": {
+          "count": 2143,
+          "mean_ms": 216.785,
+          "p50_ms": 111.261,
+          "p95_ms": 922.754,
+          "p99_ms": 1057.292,
+          "max_ms": 1100.146
+        },
+        "latency_by_type_ms": {
+          "LOGIN": {
+            "count": 300,
+            "mean_ms": 469.0,
+            "p50_ms": 313.494,
+            "p95_ms": 1057.853,
+            "p99_ms": 1068.533,
+            "max_ms": 1100.146
+          },
+          "GET_PAPER": {
+            "count": 300,
+            "mean_ms": 524.426,
+            "p50_ms": 436.216,
+            "p95_ms": 964.172,
+            "p99_ms": 1020.849,
+            "max_ms": 1058.241
+          },
+          "HEARTBEAT": {
+            "count": 600,
+            "mean_ms": 105.958,
+            "p50_ms": 77.095,
+            "p95_ms": 255.561,
+            "p99_ms": 478.3,
+            "max_ms": 672.078
+          },
+          "SAVE": {
+            "count": 612,
+            "mean_ms": 128.803,
+            "p50_ms": 102.372,
+            "p95_ms": 331.419,
+            "p99_ms": 352.048,
+            "max_ms": 371.248
+          },
+          "RESUME": {
+            "count": 31,
+            "mean_ms": 109.992,
+            "p50_ms": 93.272,
+            "p95_ms": 260.281,
+            "p99_ms": 354.478,
+            "max_ms": 356.689
+          },
+          "SUBMIT": {
+            "count": 300,
+            "mean_ms": 69.103,
+            "p50_ms": 49.228,
+            "p95_ms": 199.936,
+            "p99_ms": 245.095,
+            "max_ms": 268.864
+          }
+        },
+        "latency_by_group_ms": {
+          "campus_lab": {
+            "count": 1058,
+            "mean_ms": 198.136,
+            "p50_ms": 91.921,
+            "p95_ms": 919.788,
+            "p99_ms": 1057.613,
+            "max_ms": 1060.163
+          },
+          "hostel_broadband": {
+            "count": 647,
+            "mean_ms": 229.008,
+            "p50_ms": 113.203,
+            "p95_ms": 948.56,
+            "p99_ms": 1055.458,
+            "max_ms": 1072.028
+          },
+          "mobile_data": {
+            "count": 438,
+            "mean_ms": 243.779,
+            "p50_ms": 141.562,
+            "p95_ms": 977.119,
+            "p99_ms": 1042.841,
+            "max_ms": 1100.146
+          }
+        },
+        "reconnect_count": 31,
+        "reconnect_time_ms": {
+          "count": 31,
+          "mean_ms": 307.291,
+          "p50_ms": 308.882,
+          "p95_ms": 528.541,
+          "p99_ms": 599.178,
+          "max_ms": 622.787
+        },
+        "lost_acked_answers": 0,
+        "duplicate_anomalies": 0,
+        "timer_anomalies": 0,
+        "jains_fairness_response_rate": 0.9768,
+        "jains_fairness_goodput": 0.9999,
+        "jains_fairness_by_comparable_group": {
+          "campus_lab": 0.9926,
+          "hostel_broadband": 0.9942,
+          "mobile_data": 0.9951
+        },
+        "errors_by_code": {},
+        "os_tcp_states_mid_run": {
+          "ESTABLISHED": 236,
+          "LISTEN": 1
+        },
+        "os_tcp_states_end_run": {
+          "TIME_WAIT": 331,
+          "LISTEN": 1
+        },
+        "slowloris_summary": {},
+        "server_telemetry": {
+          "timestamp": 1797533127.61,
+          "server_model": "V3_asyncio",
+          "uptime_sec": 5.9,
+          "total_accepts": 332,
+          "active_connections": 1,
+          "peak_connections": 300,
+          "rejected_connections": 0,
+          "rejected_requests": 0,
+          "timeout_disconnects": 0,
+          "protocol_errors": 0,
+          "inflight_requests": 1,
+          "peak_inflight_requests": 107,
+          "total_requests": 2143,
+          "throughput_rps": 362.97,
+          "bytes_received": 179304,
+          "bytes_sent": 4764058,
+          "group_commit_batches": 112,
+          "group_commit_avg_batch": 11.1,
+          "request_counts": {
+            "LOGIN": 300,
+            "GET_PAPER": 300,
+            "HEARTBEAT": 600,
+            "SAVE": 612,
+            "RESUME": 31,
+            "SUBMIT": 300
+          },
+          "error_counts": {},
+          "latency_ms": {
+            "LOGIN": {
+              "count": 300,
+              "mean_ms": 121.728,
+              "p50_ms": 40.764,
+              "p95_ms": 456.564,
+              "p99_ms": 496.041,
+              "max_ms": 496.379
+            },
+            "GET_PAPER": {
+              "count": 300,
+              "mean_ms": 46.412,
+              "p50_ms": 23.212,
+              "p95_ms": 282.828,
+              "p99_ms": 358.585,
+              "max_ms": 374.554
+            },
+            "HEARTBEAT": {
+              "count": 600,
+              "mean_ms": 0.241,
+              "p50_ms": 0.204,
+              "p95_ms": 0.459,
+              "p99_ms": 0.943,
+              "max_ms": 1.808
+            },
+            "SAVE": {
+              "count": 612,
+              "mean_ms": 30.343,
+              "p50_ms": 28.014,
+              "p95_ms": 51.064,
+              "p99_ms": 68.964,
+              "max_ms": 88.472
+            },
+            "RESUME": {
+              "count": 31,
+              "mean_ms": 33.493,
+              "p50_ms": 27.759,
+              "p95_ms": 72.844,
+              "p99_ms": 86.424,
+              "max_ms": 87.135
+            },
+            "SUBMIT": {
+              "count": 300,
+              "mean_ms": 46.073,
+              "p50_ms": 32.393,
+              "p95_ms": 185.968,
+              "p99_ms": 188.816,
+              "max_ms": 197.073
+            }
+          },
+          "process_resources": {
+            "cpu_percent": 36.3,
+            "rss_mb": 36.64,
+            "num_threads": 13,
+            "open_handles_or_fds": 181
+          }
+        },
+        "seed": 202
+      },
+      {
+        "config": {
+          "host": "127.0.0.1",
+          "port": 64211,
+          "num_clients": 300,
+          "student_id_offset": 1,
+          "seed": 303,
+          "arrival_window_sec": 0.6,
+          "num_saves_per_client": 2,
+          "save_interval_sec": 0.15,
+          "num_heartbeats_per_save": 1,
+          "submit_window_sec": 0.5,
+          "download_paper": true,
+          "do_submit": true,
+          "persistent_connections": true,
+          "tcp_nodelay": true,
+          "so_rcvbuf": 0,
+          "connect_timeout_sec": 6.0,
+          "request_timeout_sec": 15.0,
+          "max_retries": 5,
+          "use_loopback_nat_aliases": true,
+          "emulate_network_profiles": true,
+          "disconnect_prob_override": -1.0,
+          "duplicate_retry_prob": 0.02,
+          "num_slowloris_clients": 0,
+          "slowloris_byte_delay_sec": 2.5,
+          "slow_reader_delay_sec": 0.0
+        },
+        "duration_sec": 6.991,
+        "num_clients": 300,
+        "logins_succeeded": 300,
+        "submits_succeeded": 300,
+        "failed_clients_after_retries": 0,
+        "failure_rate_pct": 0.0,
+        "initial_connect_failures": 0,
+        "total_requests_completed": 2142,
+        "throughput_rps": 306.4,
+        "connect_setup_ms": {
+          "count": 333,
+          "mean_ms": 233.54,
+          "p50_ms": 127.032,
+          "p95_ms": 612.857,
+          "p99_ms": 692.792,
+          "max_ms": 1183.872
+        },
+        "overall_latency_ms": {
+          "count": 2142,
+          "mean_ms": 390.748,
+          "p50_ms": 139.596,
+          "p95_ms": 1734.696,
+          "p99_ms": 2116.416,
+          "max_ms": 2260.29
+        },
+        "latency_by_type_ms": {
+          "LOGIN": {
+            "count": 300,
+            "mean_ms": 1111.361,
+            "p50_ms": 845.721,
+            "p95_ms": 2133.67,
+            "p99_ms": 2253.642,
+            "max_ms": 2260.29
+          },
+          "GET_PAPER": {
+            "count": 300,
+            "mean_ms": 1071.082,
+            "p50_ms": 1611.835,
+            "p95_ms": 1752.993,
+            "p99_ms": 1898.704,
+            "max_ms": 1980.443
+          },
+          "HEARTBEAT": {
+            "count": 600,
+            "mean_ms": 119.345,
+            "p50_ms": 118.634,
+            "p95_ms": 178.144,
+            "p99_ms": 251.829,
+            "max_ms": 1079.996
+          },
+          "SAVE": {
+            "count": 609,
+            "mean_ms": 143.46,
+            "p50_ms": 130.091,
+            "p95_ms": 280.725,
+            "p99_ms": 437.905,
+            "max_ms": 487.574
+          },
+          "RESUME": {
+            "count": 33,
+            "mean_ms": 171.949,
+            "p50_ms": 99.59,
+            "p95_ms": 409.128,
+            "p99_ms": 463.799,
+            "max_ms": 488.967
+          },
+          "SUBMIT": {
+            "count": 300,
+            "mean_ms": 58.668,
+            "p50_ms": 51.353,
+            "p95_ms": 114.612,
+            "p99_ms": 134.744,
+            "max_ms": 171.054
+          }
+        },
+        "latency_by_group_ms": {
+          "campus_lab": {
+            "count": 1057,
+            "mean_ms": 388.043,
+            "p50_ms": 148.647,
+            "p95_ms": 1656.155,
+            "p99_ms": 1713.184,
+            "max_ms": 1750.529
+          },
+          "hostel_broadband": {
+            "count": 639,
+            "mean_ms": 389.893,
+            "p50_ms": 131.532,
+            "p95_ms": 1744.125,
+            "p99_ms": 1971.918,
+            "max_ms": 2150.555
+          },
+          "mobile_data": {
+            "count": 446,
+            "mean_ms": 398.381,
+            "p50_ms": 130.916,
+            "p95_ms": 2067.482,
+            "p99_ms": 2252.234,
+            "max_ms": 2260.29
+          }
+        },
+        "reconnect_count": 33,
+        "reconnect_time_ms": {
+          "count": 33,
+          "mean_ms": 338.849,
+          "p50_ms": 297.028,
+          "p95_ms": 587.798,
+          "p99_ms": 665.014,
+          "max_ms": 696.657
+        },
+        "lost_acked_answers": 0,
+        "duplicate_anomalies": 0,
+        "timer_anomalies": 0,
+        "jains_fairness_response_rate": 0.9882,
+        "jains_fairness_goodput": 0.9999,
+        "jains_fairness_by_comparable_group": {
+          "campus_lab": 0.9944,
+          "hostel_broadband": 0.9945,
+          "mobile_data": 0.9977
+        },
+        "errors_by_code": {},
+        "os_tcp_states_mid_run": {
+          "ESTABLISHED": 356,
+          "LISTEN": 1
+        },
+        "os_tcp_states_end_run": {
+          "TIME_WAIT": 333,
+          "LISTEN": 1
+        },
+        "slowloris_summary": {},
+        "server_telemetry": {
+          "timestamp": 1797533137.594,
+          "server_model": "V3_asyncio",
+          "uptime_sec": 7.95,
+          "total_accepts": 334,
+          "active_connections": 1,
+          "peak_connections": 300,
+          "rejected_connections": 0,
+          "rejected_requests": 0,
+          "timeout_disconnects": 0,
+          "protocol_errors": 0,
+          "inflight_requests": 1,
+          "peak_inflight_requests": 137,
+          "total_requests": 2142,
+          "throughput_rps": 269.57,
+          "bytes_received": 179130,
+          "bytes_sent": 4764158,
+          "group_commit_batches": 102,
+          "group_commit_avg_batch": 12.18,
+          "request_counts": {
+            "LOGIN": 300,
+            "GET_PAPER": 300,
+            "HEARTBEAT": 600,
+            "SAVE": 609,
+            "RESUME": 33,
+            "SUBMIT": 300
+          },
+          "error_counts": {},
+          "latency_ms": {
+            "LOGIN": {
+              "count": 300,
+              "mean_ms": 151.72,
+              "p50_ms": 124.847,
+              "p95_ms": 374.027,
+              "p99_ms": 407.394,
+              "max_ms": 1177.533
+            },
+            "GET_PAPER": {
+              "count": 300,
+              "mean_ms": 150.922,
+              "p50_ms": 81.128,
+              "p95_ms": 822.937,
+              "p99_ms": 1176.599,
+              "max_ms": 1606.813
+            },
+            "HEARTBEAT": {
+              "count": 600,
+              "mean_ms": 0.343,
+              "p50_ms": 0.198,
+              "p95_ms": 0.667,
+              "p99_ms": 2.584,
+              "max_ms": 21.053
+            },
+            "SAVE": {
+              "count": 609,
+              "mean_ms": 62.123,
+              "p50_ms": 38.623,
+              "p95_ms": 171.715,
+              "p99_ms": 375.136,
+              "max_ms": 419.92
+            },
+            "RESUME": {
+              "count": 33,
+              "mean_ms": 112.045,
+              "p50_ms": 27.431,
+              "p95_ms": 384.079,
+              "p99_ms": 408.541,
+              "max_ms": 420.018
+            },
+            "SUBMIT": {
+              "count": 300,
+              "mean_ms": 34.398,
+              "p50_ms": 33.574,
+              "p95_ms": 55.761,
+              "p99_ms": 62.388,
+              "max_ms": 62.835
+            }
+          },
+          "process_resources": {
+            "cpu_percent": 30.1,
+            "rss_mb": 36.21,
+            "num_threads": 13,
+            "open_handles_or_fds": 181
+          }
+        },
+        "seed": 303
+      },
+      {
+        "config": {
+          "host": "127.0.0.1",
+          "port": 64568,
+          "num_clients": 300,
+          "student_id_offset": 1,
+          "seed": 404,
+          "arrival_window_sec": 0.6,
+          "num_saves_per_client": 2,
+          "save_interval_sec": 0.15,
+          "num_heartbeats_per_save": 1,
+          "submit_window_sec": 0.5,
+          "download_paper": true,
+          "do_submit": true,
+          "persistent_connections": true,
+          "tcp_nodelay": true,
+          "so_rcvbuf": 0,
+          "connect_timeout_sec": 6.0,
+          "request_timeout_sec": 15.0,
+          "max_retries": 5,
+          "use_loopback_nat_aliases": true,
+          "emulate_network_profiles": true,
+          "disconnect_prob_override": -1.0,
+          "duplicate_retry_prob": 0.02,
+          "num_slowloris_clients": 0,
+          "slowloris_byte_delay_sec": 2.5,
+          "slow_reader_delay_sec": 0.0
+        },
+        "duration_sec": 5.559,
+        "num_clients": 300,
+        "logins_succeeded": 300,
+        "submits_succeeded": 300,
+        "failed_clients_after_retries": 0,
+        "failure_rate_pct": 0.0,
+        "initial_connect_failures": 0,
+        "total_requests_completed": 2132,
+        "throughput_rps": 383.54,
+        "connect_setup_ms": {
+          "count": 322,
+          "mean_ms": 150.519,
+          "p50_ms": 127.849,
+          "p95_ms": 349.813,
+          "p99_ms": 450.55,
+          "max_ms": 1177.376
+        },
+        "overall_latency_ms": {
+          "count": 2132,
+          "mean_ms": 225.317,
+          "p50_ms": 152.152,
+          "p95_ms": 561.964,
+          "p99_ms": 835.867,
+          "max_ms": 1067.557
+        },
+        "latency_by_type_ms": {
+          "LOGIN": {
+            "count": 300,
+            "mean_ms": 528.492,
+            "p50_ms": 544.719,
+            "p95_ms": 933.62,
+            "p99_ms": 993.294,
+            "max_ms": 1067.557
+          },
+          "GET_PAPER": {
+            "count": 300,
+            "mean_ms": 325.026,
+            "p50_ms": 360.989,
+            "p95_ms": 545.841,
+            "p99_ms": 570.053,
+            "max_ms": 575.155
+          },
+          "HEARTBEAT": {
+            "count": 600,
+            "mean_ms": 129.29,
+            "p50_ms": 125.644,
+            "p95_ms": 252.564,
+            "p99_ms": 309.949,
+            "max_ms": 341.45
+          },
+          "SAVE": {
+            "count": 610,
+            "mean_ms": 206.545,
+            "p50_ms": 187.347,
+            "p95_ms": 434.749,
+            "p99_ms": 522.73,
+            "max_ms": 580.698
+          },
+          "RESUME": {
+            "count": 22,
+            "mean_ms": 164.402,
+            "p50_ms": 146.142,
+            "p95_ms": 344.738,
+            "p99_ms": 384.958,
+            "max_ms": 395.243
+          },
+          "SUBMIT": {
+            "count": 300,
+            "mean_ms": 57.122,
+            "p50_ms": 47.262,
+            "p95_ms": 110.603,
+            "p99_ms": 173.847,
+            "max_ms": 190.824
+          }
+        },
+        "latency_by_group_ms": {
+          "campus_lab": {
+            "count": 1057,
+            "mean_ms": 215.518,
+            "p50_ms": 142.873,
+            "p95_ms": 545.436,
+            "p99_ms": 568.128,
+            "max_ms": 582.716
+          },
+          "hostel_broadband": {
+            "count": 644,
+            "mean_ms": 217.731,
+            "p50_ms": 159.553,
+            "p95_ms": 569.436,
+            "p99_ms": 781.191,
+            "max_ms": 933.483
+          },
+          "mobile_data": {
+            "count": 431,
+            "mean_ms": 260.682,
+            "p50_ms": 174.114,
+            "p95_ms": 620.397,
+            "p99_ms": 992.573,
+            "max_ms": 1067.557
+          }
+        },
+        "reconnect_count": 22,
+        "reconnect_time_ms": {
+          "count": 22,
+          "mean_ms": 372.765,
+          "p50_ms": 342.155,
+          "p95_ms": 553.401,
+          "p99_ms": 579.082,
+          "max_ms": 585.863
+        },
+        "lost_acked_answers": 0,
+        "duplicate_anomalies": 0,
+        "timer_anomalies": 0,
+        "jains_fairness_response_rate": 0.9783,
+        "jains_fairness_goodput": 0.9999,
+        "jains_fairness_by_comparable_group": {
+          "campus_lab": 0.9971,
+          "hostel_broadband": 0.9965,
+          "mobile_data": 0.994
+        },
+        "errors_by_code": {},
+        "os_tcp_states_mid_run": {
+          "ESTABLISHED": 340,
+          "LISTEN": 1
+        },
+        "os_tcp_states_end_run": {
+          "TIME_WAIT": 322,
+          "LISTEN": 1
+        },
+        "slowloris_summary": {},
+        "server_telemetry": {
+          "timestamp": 1797533149.471,
+          "server_model": "V3_asyncio",
+          "uptime_sec": 5.78,
+          "total_accepts": 323,
+          "active_connections": 1,
+          "peak_connections": 300,
+          "rejected_connections": 0,
+          "rejected_requests": 0,
+          "timeout_disconnects": 0,
+          "protocol_errors": 0,
+          "inflight_requests": 1,
+          "peak_inflight_requests": 178,
+          "total_requests": 2132,
+          "throughput_rps": 368.69,
+          "bytes_received": 178444,
+          "bytes_sent": 4759969,
+          "group_commit_batches": 101,
+          "group_commit_avg_batch": 12.2,
+          "request_counts": {
+            "LOGIN": 300,
+            "GET_PAPER": 300,
+            "HEARTBEAT": 600,
+            "SAVE": 610,
+            "RESUME": 22,
+            "SUBMIT": 300
+          },
+          "error_counts": {},
+          "latency_ms": {
+            "LOGIN": {
+              "count": 300,
+              "mean_ms": 123.916,
+              "p50_ms": 86.347,
+              "p95_ms": 266.516,
+              "p99_ms": 291.616,
+              "max_ms": 292.014
+            },
+            "GET_PAPER": {
+              "count": 300,
+              "mean_ms": 82.216,
+              "p50_ms": 76.34,
+              "p95_ms": 157.858,
+              "p99_ms": 270.645,
+              "max_ms": 286.231
+            },
+            "HEARTBEAT": {
+              "count": 600,
+              "mean_ms": 0.369,
+              "p50_ms": 0.203,
+              "p95_ms": 0.696,
+              "p99_ms": 3.473,
+              "max_ms": 24.726
+            },
+            "SAVE": {
+              "count": 610,
+              "mean_ms": 80.77,
+              "p50_ms": 49.284,
+              "p95_ms": 222.674,
+              "p99_ms": 435.17,
+              "max_ms": 465.825
+            },
+            "RESUME": {
+              "count": 22,
+              "mean_ms": 65.076,
+              "p50_ms": 24.862,
+              "p95_ms": 280.365,
+              "p99_ms": 318.869,
+              "max_ms": 328.919
+            },
+            "SUBMIT": {
+              "count": 300,
+              "mean_ms": 32.946,
+              "p50_ms": 32.441,
+              "p95_ms": 53.372,
+              "p99_ms": 93.623,
+              "max_ms": 109.493
+            }
+          },
+          "process_resources": {
+            "cpu_percent": 33.2,
+            "rss_mb": 36.15,
+            "num_threads": 13,
+            "open_handles_or_fds": 181
+          }
+        },
+        "seed": 404
+      },
+      {
+        "config": {
+          "host": "127.0.0.1",
+          "port": 64901,
+          "num_clients": 300,
+          "student_id_offset": 1,
+          "seed": 505,
+          "arrival_window_sec": 0.6,
+          "num_saves_per_client": 2,
+          "save_interval_sec": 0.15,
+          "num_heartbeats_per_save": 1,
+          "submit_window_sec": 0.5,
+          "download_paper": true,
+          "do_submit": true,
+          "persistent_connections": true,
+          "tcp_nodelay": true,
+          "so_rcvbuf": 0,
+          "connect_timeout_sec": 6.0,
+          "request_timeout_sec": 15.0,
+          "max_retries": 5,
+          "use_loopback_nat_aliases": true,
+          "emulate_network_profiles": true,
+          "disconnect_prob_override": -1.0,
+          "duplicate_retry_prob": 0.02,
+          "num_slowloris_clients": 0,
+          "slowloris_byte_delay_sec": 2.5,
+          "slow_reader_delay_sec": 0.0
+        },
+        "duration_sec": 4.187,
+        "num_clients": 300,
+        "logins_succeeded": 300,
+        "submits_succeeded": 300,
+        "failed_clients_after_retries": 0,
+        "failure_rate_pct": 0.0,
+        "initial_connect_failures": 0,
+        "total_requests_completed": 2140,
+        "throughput_rps": 511.06,
+        "connect_setup_ms": {
+          "count": 323,
+          "mean_ms": 170.871,
+          "p50_ms": 177.276,
+          "p95_ms": 346.557,
+          "p99_ms": 413.407,
+          "max_ms": 434.545
+        },
+        "overall_latency_ms": {
+          "count": 2140,
+          "mean_ms": 99.848,
+          "p50_ms": 85.691,
+          "p95_ms": 215.552,
+          "p99_ms": 297.719,
+          "max_ms": 382.804
+        },
+        "latency_by_type_ms": {
+          "LOGIN": {
+            "count": 300,
+            "mean_ms": 151.558,
+            "p50_ms": 141.267,
+            "p95_ms": 296.733,
+            "p99_ms": 349.561,
+            "max_ms": 382.804
+          },
+          "GET_PAPER": {
+            "count": 300,
+            "mean_ms": 149.332,
+            "p50_ms": 152.237,
+            "p95_ms": 283.005,
+            "p99_ms": 300.307,
+            "max_ms": 353.43
+          },
+          "HEARTBEAT": {
+            "count": 600,
+            "mean_ms": 72.079,
+            "p50_ms": 60.618,
+            "p95_ms": 157.627,
+            "p99_ms": 276.656,
+            "max_ms": 292.39
+          },
+          "SAVE": {
+            "count": 617,
+            "mean_ms": 100.573,
+            "p50_ms": 94.096,
+            "p95_ms": 181.001,
+            "p99_ms": 217.177,
+            "max_ms": 312.182
+          },
+          "RESUME": {
+            "count": 23,
+            "mean_ms": 76.031,
+            "p50_ms": 76.934,
+            "p95_ms": 112.797,
+            "p99_ms": 113.547,
+            "max_ms": 113.711
+          },
+          "SUBMIT": {
+            "count": 300,
+            "mean_ms": 54.528,
+            "p50_ms": 45.367,
+            "p95_ms": 108.128,
+            "p99_ms": 124.423,
+            "max_ms": 135.669
+          }
+        },
+        "latency_by_group_ms": {
+          "campus_lab": {
+            "count": 1061,
+            "mean_ms": 87.87,
+            "p50_ms": 71.188,
+            "p95_ms": 187.975,
+            "p99_ms": 293.768,
+            "max_ms": 312.182
+          },
+          "hostel_broadband": {
+            "count": 643,
+            "mean_ms": 96.919,
+            "p50_ms": 78.521,
+            "p95_ms": 186.077,
+            "p99_ms": 285.229,
+            "max_ms": 301.266
+          },
+          "mobile_data": {
+            "count": 436,
+            "mean_ms": 133.317,
+            "p50_ms": 111.492,
+            "p95_ms": 250.844,
+            "p99_ms": 349.397,
+            "max_ms": 382.804
+          }
+        },
+        "reconnect_count": 23,
+        "reconnect_time_ms": {
+          "count": 23,
+          "mean_ms": 220.075,
+          "p50_ms": 265.352,
+          "p95_ms": 312.765,
+          "p99_ms": 327.145,
+          "max_ms": 331.104
+        },
+        "lost_acked_answers": 0,
+        "duplicate_anomalies": 0,
+        "timer_anomalies": 0,
+        "jains_fairness_response_rate": 0.9524,
+        "jains_fairness_goodput": 0.9999,
+        "jains_fairness_by_comparable_group": {
+          "campus_lab": 0.9909,
+          "hostel_broadband": 0.9961,
+          "mobile_data": 0.9937
+        },
+        "errors_by_code": {},
+        "os_tcp_states_mid_run": {
+          "ESTABLISHED": 320,
+          "LISTEN": 1
+        },
+        "os_tcp_states_end_run": {
+          "TIME_WAIT": 323,
+          "LISTEN": 1
+        },
+        "slowloris_summary": {},
+        "server_telemetry": {
+          "timestamp": 1797533155.295,
+          "server_model": "V3_asyncio",
+          "uptime_sec": 4.38,
+          "total_accepts": 324,
+          "active_connections": 1,
+          "peak_connections": 300,
+          "rejected_connections": 0,
+          "rejected_requests": 0,
+          "timeout_disconnects": 0,
+          "protocol_errors": 0,
+          "inflight_requests": 1,
+          "peak_inflight_requests": 101,
+          "total_requests": 2140,
+          "throughput_rps": 489.01,
+          "bytes_received": 179258,
+          "bytes_sent": 4762120,
+          "group_commit_batches": 123,
+          "group_commit_avg_batch": 10.08,
+          "request_counts": {
+            "LOGIN": 300,
+            "GET_PAPER": 300,
+            "HEARTBEAT": 600,
+            "SAVE": 617,
+            "RESUME": 23,
+            "SUBMIT": 300
+          },
+          "error_counts": {},
+          "latency_ms": {
+            "LOGIN": {
+              "count": 300,
+              "mean_ms": 39.638,
+              "p50_ms": 31.816,
+              "p95_ms": 78.286,
+              "p99_ms": 96.092,
+              "max_ms": 96.475
+            },
+            "GET_PAPER": {
+              "count": 300,
+              "mean_ms": 15.013,
+              "p50_ms": 8.605,
+              "p95_ms": 35.291,
+              "p99_ms": 43.88,
+              "max_ms": 46.95
+            },
+            "HEARTBEAT": {
+              "count": 600,
+              "mean_ms": 0.284,
+              "p50_ms": 0.195,
+              "p95_ms": 0.456,
+              "p99_ms": 3.183,
+              "max_ms": 5.377
+            },
+            "SAVE": {
+              "count": 617,
+              "mean_ms": 43.745,
+              "p50_ms": 37.212,
+              "p95_ms": 83.208,
+              "p99_ms": 90.324,
+              "max_ms": 99.815
+            },
+            "RESUME": {
+              "count": 23,
+              "mean_ms": 23.777,
+              "p50_ms": 19.084,
+              "p95_ms": 52.455,
+              "p99_ms": 55.181,
+              "max_ms": 55.61
+            },
+            "SUBMIT": {
+              "count": 300,
+              "mean_ms": 30.081,
+              "p50_ms": 29.565,
+              "p95_ms": 46.564,
+              "p99_ms": 48.821,
+              "max_ms": 54.652
+            }
+          },
+          "process_resources": {
+            "cpu_percent": 43.6,
+            "rss_mb": 36.22,
+            "num_threads": 14,
+            "open_handles_or_fds": 181
+          }
+        },
+        "seed": 505
+      }
+    ]
+  }
+}
