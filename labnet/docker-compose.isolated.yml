@@ -1,0 +1,107 @@
+# STRICTLY ISOLATED Docker Lab Topology (Section 2.4, 3.2 & Experiment E7)
+# `internal: true` guarantees ZERO external internet or university network routing.
+
+services:
+  exam_server:
+    build:
+      context: ..
+      dockerfile: labnet/Dockerfile
+    container_name: exam_server_lab
+    cap_add:
+      - NET_ADMIN
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    sysctls:
+      net.core.somaxconn: 4096
+      net.ipv4.tcp_syncookies: 1
+      net.ipv4.tcp_fin_timeout: 30
+    networks:
+      isolated_exam_net:
+        ipv4_address: 10.99.0.10
+    volumes:
+      - ../results:/app/results
+    command: >
+      python server/server_async.py
+      --host 0.0.0.0 --port 9000 --backlog 2048 --flush-policy group_commit
+
+  campus_nat_clients:
+    build:
+      context: ..
+      dockerfile: labnet/Dockerfile
+    container_name: campus_nat_clients
+    cap_add:
+      - NET_ADMIN
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      - exam_server
+    networks:
+      isolated_exam_net:
+        ipv4_address: 10.99.1.10
+    command: >
+      sh -c "sh labnet/setup_tc_netem.sh campus && sleep infinity"
+
+  hostel_clients:
+    build:
+      context: ..
+      dockerfile: labnet/Dockerfile
+    container_name: hostel_clients
+    cap_add:
+      - NET_ADMIN
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      - exam_server
+    networks:
+      isolated_exam_net:
+        ipv4_address: 10.99.2.10
+    command: >
+      sh -c "sh labnet/setup_tc_netem.sh hostel && sleep infinity"
+
+  mobile_clients:
+    build:
+      context: ..
+      dockerfile: labnet/Dockerfile
+    container_name: mobile_clients
+    cap_add:
+      - NET_ADMIN
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      - exam_server
+    networks:
+      isolated_exam_net:
+        ipv4_address: 10.99.3.10
+    command: >
+      sh -c "sh labnet/setup_tc_netem.sh mobile && sleep infinity"
+
+  isolated_security_tester:
+    build:
+      context: ..
+      dockerfile: labnet/Dockerfile
+    container_name: isolated_security_tester
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - exam_server
+    networks:
+      isolated_exam_net:
+        ipv4_address: 10.99.9.99
+    command: ["sleep", "infinity"]
+
+networks:
+  isolated_exam_net:
+    driver: bridge
+    internal: true   # MANDATORY ETHICS REQUIREMENT: No external gateway / no internet access
+    ipam:
+      config:
+        - subnet: 10.99.0.0/16
